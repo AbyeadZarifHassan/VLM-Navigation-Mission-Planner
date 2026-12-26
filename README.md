@@ -2,6 +2,8 @@
 
 > **B.Sc. Thesis**, Department of Robotics and Mechatronics Engineering, University of Dhaka (April 2026)
 
+> **Release note.** This repository is the public release of the ground-station software, first published in August 2026 after the experimental campaigns. It implements the pipeline described in the thesis and the associated journal article, but it is a later version of the code used during the experiments. The wording of the VLM prompts, the output fields returned by each advisor (for example, the confidence score), the default DepthAnything-V2 checkpoint (`Small` in this release) and the logging format differ from the experimental version, and the heuristic controller in this release logs neither a latency nor a confidence value. Runs with this release are therefore not expected to reproduce the reported values exactly. The repository contains no experiment logs.
+
 A cross-modal framework that integrates **Vision-Language Models (VLMs)** with **monocular depth estimation** to enable real-time, semantic obstacle avoidance and waypoint mission execution on a lightweight UAV. The system streams live FPV video from a Pixhawk 6C quadrotor to an off-board ground station, where a depth map and a structured textual prompt are jointly consumed by a VLM to produce MAVLink-compatible navigation commands.
 
 This repository contains the **Mission Planner integration code, ground station application, depth and VLM reasoning pipeline, and MAVLink control layer** developed for the thesis.
@@ -99,29 +101,9 @@ VLM-Navigation-Mission-Planner/
 
 ---
 
-## Key Results
+## Results
 
-### Simulation Phase (265 episodes, 9 scenes, 478 shared decision points)
-
-| Model | Accuracy | False Positive | Path Efficiency | Latency |
-|---|---|---|---|---|
-| GPT-5 | 73.3% | 7.3% | 0.871 | 1.34 s |
-| GPT-4o | 60.0% | 10.2% | 0.826 | 1.56 s |
-| Gemini 2.0 Flash | 28.9% | 26.6% | n/a | 2.61 s |
-| Qwen2.5-VL-3B | n/a | n/a | n/a | 143.4 s |
-| Llama 3.2-Vision | n/a | n/a | n/a | 248.2 s |
-| LLaVA-7B | n/a | n/a | n/a | 365.6 s |
-
-### Real-World Phase (Pixhawk 6C, University of Dhaka campus)
-
-| Model | Avoidance Accuracy | Mean Confidence | Mean Latency | Temporal Consistency |
-|---|---|---|---|---|
-| GPT-5 | 95.6% | 91.2% | 0.834 s | 0.93 |
-| GPT-4o | 93.6% | 86.4% | 0.949 s | 0.89 |
-| Gemini 2.0 Flash | 73.3% | 67.2% | 0.722 s | 0.64 |
-| Heuristic Baseline | 77.8% | n/a | 0.305 s | n/a |
-
-The full real-time pipeline operated at **29.4 fps with sub-120 ms depth processing latency** under genuine flight conditions.
+The quantitative results of the simulation and real-world phases are reported in the thesis and in the associated journal article. The source data behind the article's tables and figures are provided with the article as its supporting dataset. Please refer to those documents rather than to this repository for reported values.
 
 ---
 
@@ -247,5 +229,5 @@ This project is released under the MIT License. See the [LICENSE](LICENSE) file 
 
 ## Contact
 
-- **Samiha Tarannum Noor**, via GitHub [@Tarannum-Samiha](https://github.com/Tarannum-Samiha)
 - **Abyead Zarif Hassan**, abyeadzarif3139@gmail.com, [@AbyeadZarifHassan](https://github.com/AbyeadZarifHassan)
+- **Samiha Tarannum Noor**, via GitHub [@Tarannum-Samiha](https://github.com/Tarannum-Samiha)
